@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b16">
+<title>SDC | Admin</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080b16;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;
+ border-bottom:1px solid #26324b;
+ font-size:22px;
+ font-weight:bold;
+}
+header span{color:#22d3ee}
+main{
+ max-width:900px;
+ margin:auto;
+ padding:20px;
+}
+.panel,.stat,.card{
+ background:#11182a;
+ border:1px solid #26324b;
+ border-radius:18px;
+ padding:20px;
+ margin:12px 0;
+}
+.login{
+ max-width:420px;
+ margin:60px auto;
+}
+input{
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ border:1px solid #26324b;
+ border-radius:10px;
+ background:#080e1c;
+ color:white;
+}
+button{
+ border:0;
+ padding:12px 16px;
+ border-radius:10px;
+ background:#22d3ee;
+ color:#080b16;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
+.secondary{background:#29354e;color:white}
+.danger{background:#ef4444;color:white}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+.stat h2{
+ margin:10px 0 0;
+ color:#22d3ee;
+ font-size:28px;
+}
+.stat small,p{color:#a1acc4}
+.actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+#message{
+ color:#22d3ee;
+ overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+ main{padding:14px}
+ .stat{padding:12px}
+ .stat h2{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header>SDC <span>ADMIN</span></header>
+
+<main>
+
+<div id="loginBox" class="panel login">
+
+<h2>Admin Login</h2>
+<p>Ingia kwa akaunti uliyoipa ruhusa ya admin.</p>
+
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Ingia</button>
+
+</div>
+
+<div id="dashboard" hidden>
+
+<div class="panel">
+<h2>Dashboard</h2>
+<p>Simamia kadi za SDC.</p>
+
+<div class="actions">
+<button onclick="loadCards()">Sasisha</button>
+<button class="secondary" onclick="logout()">Toka</button>
+</div>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<small>Kadi zote</small>
+<h2 id="total">0</h2>
+</div>
+
+<div class="stat">
+<small>Active</small>
+<h2 id="active">0</h2>
+</div>
+
+<div class="stat">
+<small>Suspended</small>
+<h2 id="suspended">0</h2>
+</div>
+
+</div>
+
+<div class="panel">
+<input id="search" placeholder="Tafuta jina au biashara..." oninput="render()">
+<div id="cards"></div>
+</div>
+
+</div>
+
+<p id="message"></p>
+
+</main>
+
+<script>
+
+const db=supabase.createClient(
+"https://lqsgczcgiwnlgayrmlsc.supabase.co",
+"sb_publishable_qzLTucYUe0ohtk6S9-dD3Q_r0Yk31nI"
+);
+
+const $=id=>document.getElementById(id);
+
+let cards=[];
+
+function msg(text){
+ $("message").textContent=text;
+}
+
+async function login(){
+
+ const {error}=await db.auth.signInWithPassword({
+  email:$("email").value.trim(),
+  password:$("password").value
+ });
+
+ if(error){
+  msg(error.message);
+  return;
+ }
+
+ await loadCards();
+
+}
+
+async function loadCards(){
+
+ msg("Inapakia taarifa...");
+
+ const {data,error}=await db.rpc("sdc_admin_cards");
+
+ if(error){
+
+  $("dashboard").hidden=true;
+  $("loginBox").hidden=false;
+
+  msg(error.message);
+  return;
+
+ }
+
+ cards=data||[];
+
+ $("loginBox").hidden=true;
+ $("dashboard").hidden=false;
+
+ $("total").textContent=cards.length;
+
+ $("active").textContent=
+ cards.filter(c=>c.status==="active").length;
+
+ $("suspended").textContent=
+ cards.filter(c=>c.status==="suspended").length;
+
+ msg("");
+
+ render();
+
+}
+
+function render(){
+
+ const list=$("cards");
+
+ list.innerHTML="";
+
+ const query=$("search").value.toLowerCase();
+
+ const filtered=cards.filter(c=>
+  ((c.full_name||"")+" "+(c.business_name||""))
+  .toLowerCase().includes(query)
+ );
+
+ if(!filtered.length){
+  list.textContent="Hakuna kadi zilizopatikana.";
+  return;
+ }
+
+ filtered.forEach(card=>{
+
+  const box=document.createElement("div");
+  box.className="card";
+
+  const name=document.createElement("h3");
+  name.textContent=card.full_name;
+
+  const business=document.createElement("p");
+  business.textContent=card.business_name||"Hakuna biashara";
+
+  const status=document.createElement("p");
+  status.textContent="Hali: "+card.status;
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const open=document.createElement("button");
+  open.textContent="Fungua kadi";
+
+  open.onclick=()=>{
+   const url=new URL("index.html",location.href);
+   url.searchParams.set("card",card.id);
+   window.open(url.href,"_blank","noopener");
+  };
+
+  const toggle=document.createElement("button");
+  toggle.className="secondary";
+
+  const next=card.status==="active"
+   ?"suspended":"active";
+
+  toggle.textContent=next==="active"
+   ?"Ruhusu":"Sitisha";
+
+  toggle.onclick=()=>changeStatus(card.id,next);
+
+  const del=document.createElement("button");
+  del.className="danger";
+  del.textContent="Futa";
+
+  del.onclick=()=>deleteCard(card.id);
+
+  actions.append(open,toggle,del);
+  box.append(name,business,status,actions);
+  list.appendChild(box);
+
+ });
+
+}
+
+async function changeStatus(id,status){
+
+ if(!confirm("Unataka kubadilisha hali ya kadi?"))return;
+
+ const {error}=await db.rpc("sdc_admin_status",{
+  p_card_id:id,
+  p_status:status
+ });
+
+ if(error){
+  msg(error.message);
+  return;
+ }
+
+ await loadCards();
+
+}
+
+async function deleteCard(id){
+
+ if(!confirm("Una uhakika unataka kufuta kadi hii kabisa?"))return;
+
+ const {error}=await db.rpc("sdc_admin_delete",{
+  p_card_id:id
+ });
+
+ if(error){
+  msg(error.message);
+  return;
+ }
+
+ await loadCards();
+
+}
+
+async function logout(){
+ await db.auth.signOut();
+ location.reload();
+}
+
+async function init(){
+
+ const {data}=await db.auth.getSession();
+
+ if(data.session){
+  await loadCards();
+ }
+
+}
+
+init();
+
+</script>
+
+</body>
+</html>

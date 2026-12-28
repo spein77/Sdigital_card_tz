@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<title>SDIGITAL CARD TZ | SDC</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+ --bg:#080b16;
+ --panel:#11182a;
+ --line:#26324b;
+ --cyan:#22d3ee;
+ --purple:#a78bfa;
+ --muted:#9ba8c2;
+ --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:white;
+ font-family:Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+ padding:20px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid var(--line);
+}
+.logo{font-weight:900;font-size:22px}
+.logo span{color:var(--cyan)}
+main{max-width:1100px;margin:auto;padding:22px}
+.page{display:none}
+.page.active{display:block}
+.hero{
+ display:grid;
+ grid-template-columns:1.2fr 1fr;
+ align-items:center;
+ gap:35px;
+ min-height:70vh;
+}
+.badge{
+ color:var(--cyan);
+ background:#11283a;
+ padding:9px 14px;
+ border-radius:30px;
+ font-size:13px;
+}
+h1{
+ font-size:clamp(38px,7vw,72px);
+ line-height:1.08;
+ margin:22px 0;
+}
+h1 span{color:var(--purple)}
+p{color:var(--muted);line-height:1.6}
+button{
+ border:none;
+ border-radius:12px;
+ padding:13px 20px;
+ font-weight:bold;
+}
+.primary{
+ background:linear-gradient(120deg,var(--purple),var(--cyan));
+ color:#101321;
+}
+.secondary{
+ background:#222e47;
+ color:white;
+}
+.full{width:100%;margin-top:14px}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:22px;
+ margin-bottom:18px;
+}
+.auth{
+ max-width:460px;
+ margin:45px auto;
+}
+label{
+ display:block;
+ margin:15px 0 7px;
+ color:var(--muted);
+ font-size:14px;
+}
+input,textarea,select{
+ width:100%;
+ background:#080e1c;
+ border:1px solid var(--line);
+ color:white;
+ padding:13px;
+ border-radius:10px;
+ outline:none;
+}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--purple)}
+.tabs{display:flex;gap:10px;margin:20px 0}
+.tabs button{flex:1}
+.dashboard{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+.digital-card{
+ max-width:390px;
+ margin:20px auto;
+ text-align:center;
+ padding:30px 22px;
+ border-radius:25px;
+ background:linear-gradient(145deg,#7c3aed,#111827);
+ overflow-wrap:anywhere;
+}
+.avatar{
+ width:100px;
+ height:100px;
+ margin:0 auto 16px;
+ border-radius:50%;
+ overflow:hidden;
+ display:grid;
+ place-items:center;
+ background:#ffffff30;
+ font-size:38px;
+ font-weight:bold;
+}
+.avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+.action{
+ display:block;
+ margin:10px 0;
+ padding:14px;
+ background:#ffffff22;
+ border:1px solid #ffffff30;
+ border-radius:12px;
+ color:white;
+ text-decoration:none;
+}
+.message{
+ display:none;
+ padding:12px;
+ margin-top:14px;
+ border-radius:10px;
+ background:#102b3a;
+ color:var(--cyan);
+ overflow-wrap:anywhere;
+}
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin:25px 0;
+}
+footer{
+ text-align:center;
+ color:var(--muted);
+ padding:30px;
+ font-size:13px;
+}
+@media(max-width:700px){
+ .hero,.dashboard,.features{grid-template-columns:1fr}
+ .hero{padding:35px 0}
+ main{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">S<span>DIGITAL</span> CARD TZ</div>
+ <button class="secondary" onclick="home()">Mwanzo</button>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+
+ <div class="hero">
+
+  <div>
+   <span class="badge">🇹🇿 SDC • Biashara kidigitali</span>
+
+   <h1>Jitambulishe<br><span>kwa link moja.</span></h1>
+
+   <p>
+    Tengeneza kadi yako ya kidigitali yenye picha,
+    biashara, simu, WhatsApp na mitandao ya kijamii.
+    Shiriki na wateja wako popote duniani.
+   </p>
+
+   <button class="primary" onclick="openAccount()">
+    Tengeneza kadi yangu →
+   </button>
+  </div>
+
+  <div class="digital-card">
+   <div class="avatar">S</div>
+   <h2>SDC CREATIVE</h2>
+   <p>Huduma za kidigitali</p>
+   <div class="action">📞 Piga simu</div>
+   <div class="action">💬 WhatsApp</div>
+   <div class="action">📷 Instagram</div>
+   <small>SDIGITAL CARD TZ</small>
+  </div>
+
+ </div>
+
+ <div class="features">
+
+  <div class="panel">
+   <h3>🔗 Link moja</h3>
+   <p>Wateja wanapata taarifa zako sehemu moja.</p>
+  </div>
+
+  <div class="panel">
+   <h3>🎨 Chagua rangi</h3>
+   <p>Tengeneza kadi inayopendeza.</p>
+  </div>
+
+  <div class="panel">
+   <h3>📱 Shiriki popote</h3>
+   <p>Tuma link kupitia WhatsApp na mitandao mingine.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<section id="account" class="page">
+
+ <div class="panel auth">
+
+  <h2>Karibu SDC</h2>
+
+  <div class="tabs">
+   <button class="primary" onclick="loginMode()">Ingia</button>
+   <button class="secondary" onclick="registerMode()">Jisajili</button>
+  </div>
+
+  <div id="registerForm" hidden>
+   <label>Jina kamili</label>
+   <input id="regName" autocomplete="name">
+
+   <label>Email</label>
+   <input id="regEmail" type="email">
+
+   <label>Password</label>
+   <input id="regPassword" type="password">
+
+   <button class="primary full" onclick="register()">
+    Fungua akaunti
+   </button>
+  </div>
+
+  <div id="loginForm">
+
+   <label>Email</label>
+   <input id="loginEmail" type="email">
+
+   <label>Password</label>
+   <input id="loginPassword" type="password">
+
+   <button class="primary full" onclick="login()">
+    Ingia kwenye akaunti
+   </button>
+
+  </div>
+
+  <div id="authMessage" class="message"></div>
+
+ </div>
+
+</section>
+
+<section id="dashboard" class="page">
+
+ <div class="panel">
+  <h2>Dashboard yangu</h2>
+  <p id="welcome"></p>
+  <button class="secondary" onclick="logout()">Toka</button>
+ </div>
+
+ <div class="dashboard">
+
+  <div class="panel">
+
+   <h2>Taarifa za kadi</h2>
+
+   <label>Jina kamili</label>
+   <input id="cardName">
+
+   <label>Jina la biashara</label>
+   <input id="business">
+
+   <label>Maelezo mafupi</label>
+   <textarea id="description"></textarea>
+
+   <label>Simu (255712345678)</label>
+   <input id="phone" type="tel">
+
+   <label>WhatsApp</label>
+   <input id="whatsapp" type="tel">
+
+   <label>Instagram username</label>
+   <input id="instagram" placeholder="username">
+
+   <label>Facebook username</label>
+   <input id="facebook" placeholder="username">
+
+   <label>Picha ya kadi</label>
+   <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+
+   <label>Rangi ya kadi</label>
+   <select id="theme">
+    <option value="purple">Purple</option>
+    <option value="blue">Blue</option>
+    <option value="green">Green</option>
+    <option value="gold">Gold</option>
+    <option value="dark">Black</option>
+   </select>
+
+   <button id="saveButton" class="primary full" onclick="saveCard()">
+    Hifadhi kadi
+   </button>
+
+   <div id="saveMessage" class="message"></div>
+
+  </div>
+
+  <div class="panel">
+
+   <h2>Muonekano wa kadi</h2>
+
+   <div id="preview" class="digital-card">
+    Bado hujatengeneza kadi.
+   </div>
+
+   <button class="secondary full" onclick="shareCard()">
+    🔗 Shiriki kadi yangu
+   </button>
+
+   <div id="shareLink" class="message"></div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<section id="publicPage" class="page">
+
+ <div id="publicCard" class="digital-card"></div>
+
+ <button class="primary full" onclick="shareCard()">
+  Shiriki kadi hii
+ </button>
+
+</section>
+
+</main>
+
+<footer>© SDIGITAL CARD TZ • CREATED BY SPEIN</footer>
+
+<script>
+
+const SUPABASE_URL =
+"https://lqsgczcgiwnlgayrmlsc.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_qzLTucYUe0ohtk6S9-dD3Q_r0Yk31nI";
+
+const db = supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+let user = null;
+let currentCard = null;
+let photoUrl = "";
+let busy = false;
+
+const $ = id => document.getElementById(id);
+
+function page(id){
+ document.querySelectorAll(".page").forEach(el=>{
+  el.classList.remove("active");
+ });
+ $(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function message(id,text){
+ $(id).textContent=text;
+ $(id).style.display="block";
+}
+
+function home(){
+ location.href=location.pathname;
+}
+
+function openAccount(){
+ if(user){
+  loadDashboard();
+ }else{
+  page("account");
+ }
+}
+
+function loginMode(){
+ $("registerForm").hidden=true;
+ $("loginForm").hidden=false;
+}
+
+function registerMode(){
+ $("registerForm").hidden=false;
+ $("loginForm").hidden=true;
+}
+
+async function register(){
+
+ const name=$("regName").value.trim();
+ const email=$("regEmail").value.trim();
+ const password=$("regPassword").value;
+
+ if(!name||!email||password.length<6){
+  message("authMessage","Jaza taarifa zote. Password iwe na herufi angalau 6.");
+  return;
+ }
+
+ const {data,error}=await db.auth.signUp({
+  email,
+  password,
+  options:{
+   data:{full_name:name}
+  }
+ });
+
+ if(error){
+  message("authMessage",error.message);
+  return;
+ }
+
+ if(data.session){
+  user=data.user;
+  await loadDashboard();
+ }else{
+  message("authMessage","Akaunti imetengenezwa. Angalia email yako kuthibitisha akaunti.");
+  loginMode();
+ }
+
+}
+
+async function login(){
+
+ const email=$("loginEmail").value.trim();
+ const password=$("loginPassword").value;
+
+ const {data,error}=await db.auth.signInWithPassword({
+  email,
+  password
+ });
+
+ if(error){
+  message("authMessage","Imeshindikana kuingia: "+error.message);
+  return;
+ }
+
+ user=data.user;
+
+ await loadDashboard();
+
+}
+
+async function logout(){
+
+ await db.auth.signOut();
+
+ user=null;
+ currentCard=null;
+
+ home();
+
+}
+
+async function loadDashboard(){
+
+ if(!user){
+  page("account");
+  return;
+ }
+
+ page("dashboard");
+
+ $("welcome").textContent=
+ "Karibu "+(user.user_metadata.full_name||user.email);
+
+ $("cardName").value=user.user_metadata.full_name||"";
+ $("business").value="";
+ $("description").value="";
+ $("phone").value="";
+ $("whatsapp").value="";
+ $("instagram").value="";
+ $("facebook").value="";
+ $("theme").value="purple";
+ $("preview").textContent="Bado hujatengeneza kadi.";
+
+ const {data,error}=await db.rpc("sdc_my_card");
+
+ if(error){
+  message("saveMessage","Imeshindikana kusoma kadi: "+error.message);
+  return;
+ }
+
+ currentCard=data;
+
+ if(!data)return;
+
+ $("cardName").value=data.full_name||"";
+ $("business").value=data.business_name||"";
+ $("description").value=data.description||"";
+ $("phone").value=data.phone||"";
+ $("whatsapp").value=data.whatsapp||"";
+ $("instagram").value=data.instagram||"";
+ $("facebook").value=data.facebook||"";
+ $("theme").value=data.theme||"purple";
+
+ photoUrl=data.photo_url||"";
+
+ renderCard(data,"preview");
+
+}
+
+async function uploadPhoto(file){
+
+ if(file.size>5242880){
+  throw new Error("Picha isizidi MB 5.");
+ }
+
+ const types={
+  "image/jpeg":"jpg",
+  "image/png":"png",
+  "image/webp":"webp"
+ };
+
+ const ext=types[file.type];
+
+ if(!ext){
+  throw new Error("Tumia picha ya JPG, PNG au WEBP.");
+ }
+
+ const path=user.id+"/profile."+ext;
+
+ const {error}=await db.storage
+  .from("sdc-photos")
+  .upload(path,file,{
+   upsert:true,
+   cacheControl:"3600",
+   contentType:file.type
+  });
+
+ if(error)throw error;
+
+ const {data}=db.storage
+  .from("sdc-photos")
+  .getPublicUrl(path);
+
+ return data.publicUrl+"?v="+Date.now();
+
+}
+
+async function saveCard(){
+
+ if(busy)return;
+
+ if(!user){
+  page("account");
+  return;
+ }
+
+ const name=$("cardName").value.trim();
+
+ if(name.length<2){
+  message("saveMessage","Weka jina sahihi.");
+  return;
+ }
+
+ busy=true;
+
+ $("saveButton").disabled=true;
+ $("saveButton").textContent="Inahifadhi...";
+
+ try{
+
+  const file=$("photo").files[0];
+
+  if(file){
+   photoUrl=await uploadPhoto(file);
+  }
+
+  const {data,error}=await db.rpc("sdc_save_card",{
+
+   p_full_name:name,
+
+   p_business_name:$("business").value.trim(),
+
+   p_description:$("description").value.trim(),
+
+   p_phone:$("phone").value.replace(/\D/g,""),
+
+   p_whatsapp:$("whatsapp").value.replace(/\D/g,""),
+
+   p_instagram:$("instagram").value.trim().replace(/^@/,""),
+
+   p_facebook:$("facebook").value.trim(),
+
+   p_photo_url:photoUrl,
+
+   p_theme:$("theme").value
+
+  });
+
+  if(error)throw error;
+
+  $("photo").value="";
+
+  await loadDashboard();
+
+  message("saveMessage","Kadi imehifadhiwa kikamilifu.");
+
+ }catch(error){
+
+  message("saveMessage","Hitilafu: "+error.message);
+
+ }finally{
+
+  busy=false;
+  $("saveButton").disabled=false;
+  $("saveButton").textContent="Hifadhi kadi";
+
+ }
+
+}
+
+function addAction(box,title,url){
+
+ const a=document.createElement("a");
+
+ a.className="action";
+ a.textContent=title;
+ a.href=url;
+ a.target="_blank";
+ a.rel="noopener noreferrer";
+
+ box.appendChild(a);
+
+}
+
+function renderCard(card,target){
+
+ const box=$(target);
+
+ box.innerHTML="";
+
+ const colors={
+
+  purple:"#7c3aed",
+  blue:"#0369a1",
+  green:"#047857",
+  gold:"#a16207",
+  dark:"#171717"
+
+ };
+
+ box.style.background=
+ "linear-gradient(145deg,"+
+ (colors[card.theme]||colors.purple)+
+ ",#10172a)";
+
+ const avatar=document.createElement("div");
+
+ avatar.className="avatar";
+
+ if(card.photo_url){
+
+  const img=document.createElement("img");
+
+  img.src=card.photo_url;
+  img.alt=card.full_name;
+
+  avatar.appendChild(img);
+
+ }else{
+
+  avatar.textContent=card.full_name.charAt(0).toUpperCase();
+
+ }
+
+ const title=document.createElement("h2");
+ title.textContent=card.full_name;
+
+ const business=document.createElement("b");
+ business.textContent=card.business_name||"";
+
+ const description=document.createElement("p");
+ description.textContent=card.description||"";
+
+ box.append(avatar,title,business,description);
+
+ if(/^255\d{9}$/.test(card.phone||"")){
+  addAction(box,"📞 Piga simu","tel:+"+card.phone);
+ }
+
+ if(/^255\d{9}$/.test(card.whatsapp||"")){
+  addAction(box,"💬 WhatsApp","https://wa.me/"+card.whatsapp);
+ }
+
+ if(/^[A-Za-z0-9._]{1,100}$/.test(card.instagram||"")){
+  addAction(box,"📷 Instagram",
+  "https://www.instagram.com/"+card.instagram);
+ }
+
+ if(/^[A-Za-z0-9.]{1,100}$/.test(card.facebook||"")){
+  addAction(box,"Facebook",
+  "https://www.facebook.com/"+card.facebook);
+ }
+
+}
+
+function cardLink(id){
+
+ const url=new URL(location.href);
+
+ url.search="";
+ url.hash="";
+
+ url.searchParams.set("card",id);
+
+ return url.href;
+
+}
+
+async function shareCard(){
+
+ const id=new URLSearchParams(location.search).get("card")
+ ||currentCard?.id;
+
+ if(!id){
+  alert("Hifadhi kadi kwanza.");
+  return;
+ }
+
+ const link=cardLink(id);
+
+ if(navigator.share){
+
+  try{
+
+   await navigator.share({
+    title:"SDIGITAL CARD TZ",
+    text:"Tazama kadi yangu ya kidigitali",
+    url:link
+   });
+
+  }catch(error){}
+
+  return;
+
+ }
+
+ try{
+
+  await navigator.clipboard.writeText(link);
+
+  alert("Link imenakiliwa.");
+
+ }catch(error){
+
+  prompt("Copy link hii:",link);
+
+ }
+
+}
+
+async function init(){
+
+ const publicId=new URLSearchParams(location.search).get("card");
+
+ if(publicId){
+
+  page("publicPage");
+
+  const {data,error}=await db.rpc("sdc_public_card",{
+   card_id:publicId
+  });
+
+  if(error||!data){
+   $("publicCard").textContent="Kadi haijapatikana.";
+   return;
+  }
+
+  renderCard(data,"publicCard");
+
+  return;
+
+ }
+
+ const {data,error}=await db.auth.getSession();
+
+ if(error){
+  message("authMessage",error.message);
+  return;
+ }
+
+ if(data.session){
+
+  user=data.session.user;
+
+  await loadDashboard();
+
+ }
+
+}
+
+init();
+
+</script>
+
+</body>
+</html>
